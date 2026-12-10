@@ -112,17 +112,17 @@ const SITE = {
 
   // Newest first.
   awards: [
-    { year: "2025", text: "1st in Asia, 4th globally among 3,000+ participants from 44 countries, Hugging Face LeRobot Worldwide Hackathon", cert: "https://drive.google.com/file/d/1w0jDeokJFWyGV1hK0DXA6jmQGz9wi-cB/view?usp=drive_link" },
-    { year: "2025", text: "R-Star Employee award, Radio Access Network division, Rakuten Mobile (Q3 2025)", cert: "https://drive.google.com/file/d/1SfRyeJwuTvZERCU34uHR_ooA8BwNRRtI/view?usp=drive_link" },
-    { year: "2025", text: "3rd place, AWS AI Agent Hackathon, Tokyo" },
-    { year: "2024", text: "Finalist, Meharbaba Air Force Competition – II (Indian Air Force) with AutoSky Aerospace; USD 200,000 in development funding", cert: "https://drive.google.com/file/d/1HO3FCxONLhavexSfGxkS22VlBKDQt2-j/view?usp=sharing" },
-    { year: "2023", text: "Department Topper and Institute Silver Medal, Electrical Engineering, IIT Jodhpur", cert: "https://drive.google.com/file/d/1gQh22pbHOwBCphgaI3RvR71VgbgFEXqA/view?usp=drive_link" },
-    { year: "2020", text: "1st place, Eureka National Level Ideathon 3.0, and 3rd place, Eureka Hackathon 3.0, Pune", cert: "https://drive.google.com/file/d/1pgzSUi0ZbNjloZQqlQ1cDWvTKlfPKH5S/view?usp=drive_link" },
-    { year: "2020", text: "1st place, Smart India Internal Hackathon" },
-    { year: "2020", text: "South Zone finalist, TATA Crucible Hackathon (200+ teams)", cert: "https://drive.google.com/file/d/197nGctkdpHTMCqBI4rU5lLI1xgaFdHwC/view?usp=sharing" },
-    { year: "2020", text: "South Zone finalist, NASA International Space Apps Challenge", cert: "https://drive.google.com/file/d/1wk3ooxGc9dRYf4pxpyY-oU5r7TRQtIOY/view?usp=drive_link" },
-    { year: "2020", text: "Quarter-finalist, Swadeshi Microprocessor Challenge", cert: "https://drive.google.com/file/d/1vmHtfzZvG43qfJO7OFi7yGe0NpMSYx3c/view?usp=sharing" },
-    { year: "2019", text: "Semi-finalist, India Innovation Challenge Design Contest (IICDC), Texas Instruments and DST", cert: "https://drive.google.com/file/d/1O5ME2qARjd9ED49zpQuRGgv0_soQ6Ba7/view?usp=sharing" }
+    { year: "2025", img: "i44", text: "1st in Asia, 4th globally among 3,000+ participants from 44 countries, Hugging Face LeRobot Worldwide Hackathon", cert: "https://drive.google.com/file/d/1w0jDeokJFWyGV1hK0DXA6jmQGz9wi-cB/view?usp=drive_link" },
+    { year: "2025", img: "i43", text: "R-Star Employee award, Radio Access Network division, Rakuten Mobile (Q3 2025)", cert: "https://drive.google.com/file/d/1SfRyeJwuTvZERCU34uHR_ooA8BwNRRtI/view?usp=drive_link" },
+    { year: "2025", img: "i45", text: "3rd place, AWS AI Agent Hackathon, Tokyo" },
+    { year: "2024", img: "i47", text: "Finalist, Meharbaba Air Force Competition – II (Indian Air Force) with AutoSky Aerospace; USD 200,000 in development funding", cert: "https://drive.google.com/file/d/1HO3FCxONLhavexSfGxkS22VlBKDQt2-j/view?usp=sharing" },
+    { year: "2023", img: "i42", text: "Department Topper and Institute Silver Medal, Electrical Engineering, IIT Jodhpur", cert: "https://drive.google.com/file/d/1gQh22pbHOwBCphgaI3RvR71VgbgFEXqA/view?usp=drive_link" },
+    { year: "2020", img: "i49", text: "1st place, Eureka National Level Ideathon 3.0, and 3rd place, Eureka Hackathon 3.0, Pune", cert: "https://drive.google.com/file/d/1pgzSUi0ZbNjloZQqlQ1cDWvTKlfPKH5S/view?usp=drive_link" },
+    { year: "2020", img: "i46", text: "1st place, Smart India Internal Hackathon" },
+    { year: "2020", img: "i48", text: "South Zone finalist, TATA Crucible Hackathon (200+ teams)", cert: "https://drive.google.com/file/d/197nGctkdpHTMCqBI4rU5lLI1xgaFdHwC/view?usp=sharing" },
+    { year: "2020", img: "i50", text: "South Zone finalist, NASA International Space Apps Challenge", cert: "https://drive.google.com/file/d/1wk3ooxGc9dRYf4pxpyY-oU5r7TRQtIOY/view?usp=drive_link" },
+    { year: "2020", img: "i51", text: "Quarter-finalist, Swadeshi Microprocessor Challenge", cert: "https://drive.google.com/file/d/1vmHtfzZvG43qfJO7OFi7yGe0NpMSYx3c/view?usp=sharing" },
+    { year: "2019", img: "i52", text: "Semi-finalist, India Innovation Challenge Design Contest (IICDC), Texas Instruments and DST", cert: "https://drive.google.com/file/d/1O5ME2qARjd9ED49zpQuRGgv0_soQ6Ba7/view?usp=sharing" }
   ],
 
   certifications: [
@@ -134,8 +134,7 @@ const SITE = {
     { text: "Accelerators for Deep Learning", issuer: "CloudxLab", link: "https://drive.google.com/file/d/1ygoHoRP8grod6tdOn304_ZkAQBE27dpE/view" }
   ],
 
-  // Activities: other hackathons, workshops, communities.
-  hackathons: "Liquid AI Hackathon, Tokyo (2025) · L&T Techgium (shortlisted, 2021) · Symbiot (2020) · Smart India Hackathon (shortlisted, 2019) · Challenge ACI 48-hour hackathon (2019)",
+  // Activities: workshops, communities, hackathon tiles.
   workshops: [
     { text: "Defence Tech Summit, IIT Madras (2020)", link: "https://drive.google.com/file/d/1ZxLZ1bZZ_bshWAZYvL_cOgDWkJYxwsvA/view?usp=sharing" },
     { text: "Phase-Locked Loop design on Google-SkyWater 130 nm, VLSI System Design (2020)", link: "https://drive.google.com/file/d/1ofKfDXE7i_UtRP7td0EkRQGWNlx2amC0/view?usp=sharing" },
@@ -145,10 +144,26 @@ const SITE = {
     { text: "“Advanced VLSI Design, Verification and Testing”, 5-day training, Applyvolt (2020)", link: "https://drive.google.com/file/d/1HNnGUW2weWUvgavsZlhY9WZzbTQT2CFO/view?usp=sharing" }
   ],
   communities: [
-    "Tokyo AI Community: regular talks, workshops and networking events",
-    "Rotaract Club, IIT Jodhpur: community service activities",
-    "E-Cell MGIT: organised entrepreneurship events and mentored student teams from idea to product",
-    "Swecha, part of the Free Software Movement of India (FSMI)"
+    { img: "i69", text: "Active member of the Tokyo AI Community, attending talks, workshops and networking events on emerging AI trends." },
+    { img: "i68", text: "Member of the Rotaract Club at IIT Jodhpur, organising and taking part in community service activities." },
+    { img: "i67", text: "Member of E-Cell MGIT, organising entrepreneurial activities and guiding students from ideation to product development." },
+    { img: "i66", text: "Member of Swecha, part of the Free Software Movement of India (FSMI)." }
+  ],
+  // hackathon tiles, newest first
+  hackathonTiles: [
+    { img: "i63", text: "Winner · LeRobot Worldwide Hackathon 2025" },
+    { img: "i64", text: "3rd place · AWS AI Agent Hackathon 2025" },
+    { img: "i65", text: "Participant · Liquid AI Hackathon 2025" },
+    { img: "i62", text: "Finalist · MBC 2023–24" },
+    { img: "i61", text: "Shortlisted · L&T Techgium 2021" },
+    { img: "i57", text: "Winner · Eureka Hackathon & Ideathon 2020" },
+    { img: "i59", text: "Finalist · TATA Crucible 2020" },
+    { img: "i58", text: "Finalist · NASA Space Apps 2020" },
+    { img: "i60", text: "Quarter-finalist · Swadeshi Microprocessor Challenge 2020" },
+    { img: "i56", text: "Contestant · Symbiot 2020" },
+    { img: "i54", text: "Semi-finalist · IICDC 2019" },
+    { img: "i53", text: "Shortlisted · SIH 2019" },
+    { img: "i55", text: "Participant · Challenge ACI 48-hr hackathon 2019" }
   ],
 
   videos: [

@@ -25,7 +25,7 @@
 <header class="nav">
   <a class="brand" href="#top"><img src="assets/img/logo.webp" alt="" width="28" height="28">Sandeep Kodam</a>
   <nav aria-label="Sections">
-    <a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#activities">Activities</a><a href="#media">Media</a><a href="assets/resume.pdf" target="_blank" rel="noopener" class="cv">CV</a>
+    <a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#activities">Activities</a><a href="#certifications">Certifications</a><a href="#media">Media</a><a href="assets/resume.pdf" target="_blank" rel="noopener" class="cv">CV</a>
   </nav>
 </header>
 
@@ -88,21 +88,21 @@
 
   <section class="wrap" id="awards">
     <h2>Honors &amp; Awards</h2>
-    <ul id="awardList" class="dated"></ul>
-    <h3>Certifications</h3>
-    <ul id="certs" class="compact"></ul>
+    <div id="awardList" class="grid g3"></div>
   </section>
 
   <section class="wrap" id="activities">
     <h2>Activities</h2>
-    <h3>Other hackathons</h3>
-    <p id="hackathons" class="muted"></p>
-    <h3>Communities</h3>
-    <ul id="communities" class="compact"></ul>
-    <details class="fold">
-      <summary>Workshops &amp; training</summary>
-      <ul id="workshops" class="compact"></ul>
-    </details>
+    <h3>Hackathons</h3><div id="hackathons" class="grid g5"></div>
+    <div class="cols">
+      <div><h3>Workshops</h3><ul id="workshops" class="plain"></ul></div>
+      <div><h3>Clubs &amp; Communities</h3><div id="communities" class="list"></div></div>
+    </div>
+  </section>
+
+  <section class="wrap" id="certifications">
+    <h2>Certifications</h2>
+    <div id="certs" class="grid g3"></div>
   </section>
 
   <section class="wrap" id="media">

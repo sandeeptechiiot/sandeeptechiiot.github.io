@@ -66,10 +66,10 @@ $("tabs").addEventListener("click", (ev) => {
 fill("skills", S.skills, (s) => `<div class="skill"><h4>${esc(s.group)}</h4><p>${s.items.split(",").map((i) => `<span class="tag">${esc(i.trim())}</span>`).join("")}</p></div>`);
 
 // awards, certifications, activities
-fill("awardList", S.awards, (a) => `<li><span class="when">${esc(a.year)}</span><span>${esc(a.text)} ${ext(a.cert, "Certificate")}</span></li>`);
-fill("certs", S.certifications, (c) => `<li><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.text)}</a> <span class="meta">· ${esc(c.issuer)}</span></li>`);
-$("hackathons").textContent = S.hackathons;
-fill("communities", S.communities, (c) => `<li>${esc(c)}</li>`);
+fill("awardList", S.awards, (a) => `<article class="card">${img(a.img, "cover", a.text)}<div class="pad"><span class="chip">${esc(a.year)}</span><p>${esc(a.text)}</p>${ext(a.cert, "Certificate")}</div></article>`);
+fill("certs", S.certifications, (c) => `<a class="cert" href="${esc(c.link)}" target="_blank" rel="noopener"><span class="meta">${esc(c.issuer)}</span><strong>${esc(c.text)}</strong><span class="link">Verify ↗</span></a>`);
+fill("hackathons", S.hackathonTiles, (h) => `<figure class="tile">${img(h.img, "", h.text)}<figcaption>${esc(h.text)}</figcaption></figure>`);
+fill("communities", S.communities, (c) => `<article class="row small">${img(c.img, "logo", "")}<p>${esc(c.text)}</p></article>`);
 fill("workshops", S.workshops, (w) => `<li>${esc(w.text)} ${ext(w.link, "Certificate")}</li>`);
 
 // media: videos + photo gallery (first 8 photos, then "Show all")
