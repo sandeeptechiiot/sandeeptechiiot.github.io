@@ -2,9 +2,11 @@
 const S = SITE;
 const $ = (id) => document.getElementById(id);
 const esc = (s = "") => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const img = (name, cls = "") => name ? `<img class="${cls}" src="assets/img/${name}.webp" alt="" loading="lazy">` : "";
+const img = (name, cls = "", alt = "") => name ? `<img class="${cls}" src="assets/img/${name}.webp" alt="${esc(alt)}" loading="lazy">` : "";
 const ext = (href, label) => href ? `<a class="link" href="${esc(href)}" target="_blank" rel="noopener">${esc(label)} ↗</a>` : "";
 const fill = (id, items, fn) => { $(id).innerHTML = items.map(fn).join(""); };
+const ME = "Sandeep Kodam";
+const authors = (a) => esc(a).replace(ME, `<strong>${ME}</strong>`);
 
 const ICONS = {
   email: '<path d="M3 5h18v14H3z" fill="none" stroke="currentColor" stroke-width="2"/><path d="m3 6 9 7 9-7" fill="none" stroke="currentColor" stroke-width="2"/>',
@@ -17,55 +19,65 @@ const LABELS = { email: "Email", linkedin: "LinkedIn", github: "GitHub", scholar
 const social = Object.entries(S.links).map(([k, href]) =>
   `<a href="${esc(href)}" ${k === "email" ? "" : 'target="_blank" rel="noopener"'} aria-label="${LABELS[k]}" title="${LABELS[k]}"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">${ICONS[k]}</svg></a>`).join("");
 
-// hero
+// about
 $("name").textContent = S.name;
 $("role").textContent = S.role;
-$("tagline").textContent = S.tagline;
 $("photo").src = S.photo;
 $("about").innerHTML = S.about.map((p) => `<p>${esc(p)}</p>`).join("");
+fill("interests", S.interests, (i) => `<li>${esc(i)}</li>`);
 $("cv").href = S.resume;
 $("mail").href = S.links.email;
 $("social").innerHTML = $("social2").innerHTML = social;
 fill("stats", S.highlights, (h) => `<div class="stat"><strong>${esc(h.big)}</strong><span>${esc(h.small)}</span></div>`);
+fill("newsList", S.news, (n) => `<li><span class="when">${esc(n.date)}</span><span>${esc(n.text)} ${ext(n.link, "Link")}</span></li>`);
 
-// experience
-const entry = (e) => `<article class="entry">${img(e.img, "logo")}<div>
-  <h4>${esc(e.title)}</h4>${e.org ? `<p class="muted">${esc(e.org)}</p>` : ""}${e.desc ? `<p>${esc(e.desc)}</p>` : ""}
-  <p class="meta">${esc(e.date)}${e.place ? " · " + esc(e.place) : ""}</p>
-  ${e.points ? `<ul class="points">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${ext(e.cert, e.certLabel || "Certificate")}</div></article>`;
-fill("work", S.work, entry);
-fill("education", S.education, entry);
-fill("internships", S.internships, entry);
+// experience & education: concise entries; details stay in the CV
+const role = (e) => `<article class="exp">${img(e.img, "logo", e.org)}<div>
+  <div class="exp-head"><h4>${esc(e.title)} <span class="at">· ${esc(e.org)}</span></h4><span class="meta">${esc(e.date)}${e.place ? " · " + esc(e.place) : ""}</span></div>
+  <p>${esc(e.summary)}</p>${e.points ? `<ul class="points">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}</div></article>`;
+fill("work", S.work, role);
+fill("education", S.education, role);
+fill("internships", S.internships, (i) => `<li><span class="meta when">${esc(i.date)}</span><span><strong>${esc(i.title)}</strong>, ${esc(i.org)}: ${esc(i.summary)} ${ext(i.cert, i.certLabel || "Certificate")}</span></li>`);
 
-// research
-fill("papers", S.papers, (p) => `<article class="row">${img(p.img, "thumb")}<div>
-  <h4>${esc(p.title)}</h4><p class="muted">${esc(p.authors)}</p><p class="meta">${esc(p.venue)}</p>${ext(p.link, "Read")}</div></article>`);
-fill("conferences", S.conferences, (c) => `<article class="card">${img(c.img, "cover")}<div class="pad">
-  <h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${ext(c.cert, "Certificate")}</div></article>`);
+// publications, grouped by status
+const GROUPS = [["published", "Journal & conference papers"], ["review", "Under review & in preparation"], ["thesis", "Thesis"]];
+$("papers").innerHTML = GROUPS.map(([key, label]) => {
+  const items = S.papers.filter((p) => p.status === key || (key === "review" && p.status === "prep"));
+  return items.length ? `<h3>${label}</h3>` + items.map((p) => `<article class="pub">${img(p.img, "thumb", "")}<div>
+    <span class="venue">${esc(p.tag)}${p.year ? " " + esc(p.year) : ""}</span>
+    <h4>${esc(p.title)}</h4><p class="authors">${authors(p.authors)}</p><p class="meta"><em>${esc(p.venue)}</em>${p.year ? ", " + esc(p.year) : ""}</p>
+    <p class="badges">${Object.entries(p.links || {}).map(([k, v]) => `<a href="${esc(v)}" target="_blank" rel="noopener">${esc(k)}</a>`).join("")}</p></div></article>`).join("") : "";
+}).join("");
+fill("talks", S.talks, (t) => `<li><span class="when">${esc(t.date)}</span><span>${esc(t.text)} ${ext(t.link, t.label || "Link")}</span></li>`);
 
-// projects with filter tabs
+// projects: "Selected" tab shows featured ones
 const CAT = { genai: "Gen AI & Agents", edge: "Edge AI & Robotics", iot: "IoT & Networks" };
-fill("projectGrid", S.projects, (p) => `<article class="card" data-cat="${p.cat}">${p.img ? img(p.img, "cover") : `<div class="cover blank ${p.cat}"><span>${esc(p.title)}</span></div>`}<div class="pad">
+fill("projectGrid", S.projects, (p) => `<article class="card" data-cat="${p.cat}" data-featured="${!!p.featured}">${p.img ? img(p.img, "cover", p.title) : `<div class="cover blank ${p.cat}"><span>${esc(p.title)}</span></div>`}<div class="pad">
   <span class="chip">${CAT[p.cat]}</span><h4>${esc(p.title)}</h4>${p.tags ? `<p class="meta">${esc(p.tags)}</p>` : ""}<p>${esc(p.desc)}</p>${ext(p.link, p.label || "Link")}</div></article>`);
-fill("skills", S.skills, (s) => `<div class="skill"><h4>${esc(s.group)}</h4><p>${s.items.split(",").map((i) => `<span class="tag">${esc(i.trim())}</span>`).join("")}</p></div>`);
+const showCat = (cat) => $("projectGrid").querySelectorAll(".card").forEach((c) => {
+  c.hidden = !(cat === "all" || (cat === "featured" ? c.dataset.featured === "true" : c.dataset.cat === cat));
+});
+showCat("featured");
 $("tabs").addEventListener("click", (ev) => {
   const b = ev.target.closest("button"); if (!b) return;
   $("tabs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", x === b));
-  $("projectGrid").querySelectorAll(".card").forEach((c) => { c.hidden = b.dataset.cat !== "all" && c.dataset.cat !== b.dataset.cat; });
+  showCat(b.dataset.cat);
 });
+fill("skills", S.skills, (s) => `<div class="skill"><h4>${esc(s.group)}</h4><p>${s.items.split(",").map((i) => `<span class="tag">${esc(i.trim())}</span>`).join("")}</p></div>`);
 
-// achievements, engagements, certifications
-fill("achievements", S.achievements, (a) => `<article class="card">${img(a.img, "cover")}<div class="pad"><p>${esc(a.text)}</p>${ext(a.cert, "Certificate")}</div></article>`);
-fill("hackathons", S.hackathons, (h) => `<figure class="tile">${img(h.img)}<figcaption>${esc(h.text)}</figcaption></figure>`);
+// awards, certifications, activities
+fill("awardList", S.awards, (a) => `<li><span class="when">${esc(a.year)}</span><span>${esc(a.text)} ${ext(a.cert, "Certificate")}</span></li>`);
+fill("certs", S.certifications, (c) => `<li><a href="${esc(c.link)}" target="_blank" rel="noopener">${esc(c.text)}</a> <span class="meta">· ${esc(c.issuer)}</span></li>`);
+$("hackathons").textContent = S.hackathons;
+fill("communities", S.communities, (c) => `<li>${esc(c)}</li>`);
 fill("workshops", S.workshops, (w) => `<li>${esc(w.text)} ${ext(w.link, "Certificate")}</li>`);
-fill("clubs", S.clubs, (c) => `<article class="row small">${img(c.img, "logo")}<p>${esc(c.text)}</p></article>`);
-fill("certs", S.certifications, (c) => `<a class="cert" href="${esc(c.link)}" target="_blank" rel="noopener"><span class="meta">${esc(c.issuer)}</span><strong>${esc(c.text)}</strong><span class="link">Verify ↗</span></a>`);
 
-// gallery
-const frame = (v) => `<figure class="video"><div class="ratio"><iframe src="${esc(v.embed)}" title="${esc(v.text)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>${esc(v.text)}</figcaption></figure>`;
-fill("videos", S.videos, frame);
-fill("posters", S.posters, frame);
-fill("photos", S.photos, (p) => `<button class="ph" aria-label="Open photo">${img(p)}</button>`);
+// media: videos + photo gallery (first 8 photos, then "Show all")
+fill("videos", S.videos, (v) => `<figure class="video"><div class="ratio"><iframe src="${esc(v.embed)}" title="${esc(v.text)}" loading="lazy" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div><figcaption>${esc(v.text)}</figcaption></figure>`);
+const SHOW = 8;
+fill("photos", S.photos, (p, i) => `<button class="ph" aria-label="Open photo" ${i >= SHOW ? "hidden" : ""}>${img(p, "", "Gallery photo")}</button>`);
+if (S.photos.length <= SHOW) $("morePhotos").hidden = true;
+$("morePhotos").addEventListener("click", (ev) => { $("photos").querySelectorAll(".ph").forEach((b) => { b.hidden = false; }); ev.target.hidden = true; });
 const lb = $("lightbox");
 $("photos").addEventListener("click", (ev) => {
   const b = ev.target.closest(".ph"); if (!b) return;
@@ -73,5 +85,5 @@ $("photos").addEventListener("click", (ev) => {
 });
 lb.addEventListener("click", (ev) => { if (ev.target !== lb.querySelector("img")) lb.close(); });
 
-// footer
 $("year").textContent = new Date().getFullYear();
+$("updated").textContent = S.updated;

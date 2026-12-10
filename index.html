@@ -4,10 +4,17 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sandeep Kodam · Senior Edge AI Engineer</title>
-<meta name="description" content="Portfolio of Sandeep Kodam: Senior Edge AI Engineer at SandLogic Technologies, Bangalore. Edge AI, quantization, on-device LLMs and IoT. M.Tech, IIT Jodhpur.">
+<meta name="description" content="Sandeep Kodam: Senior Edge AI Engineer at SandLogic Technologies. Edge AI, quantization, on-device LLMs, FPGA deployment and CMOS image sensors. M.Tech, IIT Jodhpur (Institute Silver Medal).">
+<link rel="canonical" href="https://sandeeptechiiot.github.io/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://sandeeptechiiot.github.io/">
 <meta property="og:title" content="Sandeep Kodam · Senior Edge AI Engineer">
-<meta property="og:description" content="Senior Edge AI Engineer at SandLogic Technologies. Edge AI, quantization, on-device LLMs and IoT.">
-<meta property="og:image" content="assets/img/profile.webp">
+<meta property="og:description" content="Edge AI, quantization, on-device LLMs and IoT. Senior Edge AI Engineer at SandLogic Technologies; previously Rakuten Mobile, Tokyo.">
+<meta property="og:image" content="https://sandeeptechiiot.github.io/assets/img/profile.webp">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"Sandeep Kodam","url":"https://sandeeptechiiot.github.io/","image":"https://sandeeptechiiot.github.io/assets/img/profile.webp","jobTitle":"Senior Edge AI Engineer","worksFor":{"@type":"Organization","name":"SandLogic Technologies"},"alumniOf":[{"@type":"CollegeOrUniversity","name":"Indian Institute of Technology Jodhpur"},{"@type":"CollegeOrUniversity","name":"Mahatma Gandhi Institute of Technology"}],"sameAs":["https://github.com/sandeeptechiiot","https://www.linkedin.com/in/sandeep-kodam-0ab93a16b","https://scholar.google.com/citations?user=tuYiic4AAAAJ"]}
+</script>
 <link rel="icon" href="assets/img/logo.webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -18,34 +25,60 @@
 <header class="nav">
   <a class="brand" href="#top"><img src="assets/img/logo.webp" alt="" width="28" height="28">Sandeep Kodam</a>
   <nav aria-label="Sections">
-    <a href="#experience">Experience</a><a href="#skills-section">Skills</a><a href="#research">Research</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#engagements">Engagements</a><a href="#certifications">Certifications</a><a href="#gallery">Gallery</a><a href="#resume">Resume</a>
+    <a href="#news">News</a><a href="#experience">Experience</a><a href="#publications">Publications</a><a href="#projects">Projects</a><a href="#awards">Awards</a><a href="#activities">Activities</a><a href="#media">Media</a><a href="assets/resume.pdf" target="_blank" rel="noopener" class="cv">CV</a>
   </nav>
 </header>
 
 <main id="top">
   <section class="hero wrap">
     <div class="hero-text">
-      <p class="eyebrow" id="tagline"></p>
       <h1 id="name"></h1>
       <p class="role" id="role"></p>
       <div id="about"></div>
+      <p class="interests-label">Research interests</p>
+      <ul class="chips" id="interests"></ul>
       <div class="actions">
-        <a class="btn primary" id="cv" download>Download résumé</a>
-        <a class="btn" id="mail">Get in touch</a>
+        <a class="btn primary" id="cv" target="_blank" rel="noopener">CV (PDF)</a>
+        <a class="btn" id="mail">Email me</a>
       </div>
       <div class="social" id="social"></div>
     </div>
-    <img class="portrait" id="photo" alt="Sandeep Kodam" width="420" height="391">
+    <img class="portrait" id="photo" alt="Sandeep Kodam at NVIDIA GTC 2025" width="420" height="420">
   </section>
   <section class="wrap stats" id="stats" aria-label="Highlights"></section>
 
+  <section class="wrap" id="news">
+    <h2>News</h2>
+    <ul id="newsList" class="dated"></ul>
+  </section>
+
   <section class="wrap" id="experience">
-    <h2>Experience &amp; Education</h2>
-    <div class="cols">
-      <div><h3>Work</h3><div id="work" class="timeline"></div>
-           <h3>Education</h3><div id="education" class="timeline"></div></div>
-      <div><h3>Internships</h3><div id="internships" class="timeline"></div></div>
+    <h2>Experience</h2>
+    <div id="work"></div>
+    <h3>Internships</h3>
+    <ul id="internships" class="compact"></ul>
+    <h3>Education</h3>
+    <div id="education"></div>
+    <p class="more">Full details of each role are in my <a href="assets/resume.pdf" target="_blank" rel="noopener">CV</a>.</p>
+  </section>
+
+  <section class="wrap" id="publications">
+    <h2>Publications</h2>
+    <div id="papers"></div>
+    <h3>Talks &amp; conferences</h3>
+    <ul id="talks" class="dated"></ul>
+  </section>
+
+  <section class="wrap" id="projects">
+    <h2>Projects</h2>
+    <div class="tabs" role="tablist" id="tabs">
+      <button role="tab" aria-selected="true" data-cat="featured">Selected</button>
+      <button role="tab" aria-selected="false" data-cat="edge">Edge AI &amp; Robotics</button>
+      <button role="tab" aria-selected="false" data-cat="genai">Gen AI &amp; Agents</button>
+      <button role="tab" aria-selected="false" data-cat="iot">IoT &amp; Networks</button>
+      <button role="tab" aria-selected="false" data-cat="all">All</button>
     </div>
+    <div id="projectGrid" class="grid g3"></div>
   </section>
 
   <section class="wrap" id="skills-section">
@@ -53,59 +86,37 @@
     <div id="skills" class="grid g2"></div>
   </section>
 
-  <section class="wrap" id="research">
-    <h2>Research</h2>
-    <h3>Papers</h3><div id="papers" class="list"></div>
-    <h3>Conferences</h3><div id="conferences" class="grid g2"></div>
-  </section>
-
-  <section class="wrap" id="projects">
-    <h2>Projects</h2>
-    <div class="tabs" role="tablist" id="tabs">
-      <button role="tab" aria-selected="true" data-cat="all">All</button>
-      <button role="tab" aria-selected="false" data-cat="genai">Gen AI &amp; Agents</button>
-      <button role="tab" aria-selected="false" data-cat="edge">Edge AI &amp; Robotics</button>
-      <button role="tab" aria-selected="false" data-cat="iot">IoT &amp; Networks</button>
-    </div>
-    <div id="projectGrid" class="grid g3"></div>
-  </section>
-
   <section class="wrap" id="awards">
-    <h2>Achievements</h2>
-    <div id="achievements" class="grid g3"></div>
+    <h2>Honors &amp; Awards</h2>
+    <ul id="awardList" class="dated"></ul>
+    <h3>Certifications</h3>
+    <ul id="certs" class="compact"></ul>
   </section>
 
-  <section class="wrap" id="engagements">
-    <h2>Engagements</h2>
-    <h3>Hackathons</h3><div id="hackathons" class="grid g5"></div>
-    <div class="cols">
-      <div><h3>Workshops</h3><ul id="workshops" class="plain"></ul></div>
-      <div><h3>Clubs &amp; Activities</h3><div id="clubs" class="list"></div></div>
-    </div>
+  <section class="wrap" id="activities">
+    <h2>Activities</h2>
+    <h3>Other hackathons</h3>
+    <p id="hackathons" class="muted"></p>
+    <h3>Communities</h3>
+    <ul id="communities" class="compact"></ul>
+    <details class="fold">
+      <summary>Workshops &amp; training</summary>
+      <ul id="workshops" class="compact"></ul>
+    </details>
   </section>
 
-  <section class="wrap" id="certifications">
-    <h2>Certifications</h2>
-    <div id="certs" class="grid g3"></div>
-  </section>
-
-  <section class="wrap" id="gallery">
-    <h2>Gallery</h2>
-    <h3>Videos</h3><div id="videos" class="grid g2"></div>
-    <h3>Posters</h3><div id="posters" class="grid g2"></div>
-    <h3>Photos</h3><div id="photos" class="masonry"></div>
-  </section>
-
-  <section class="wrap" id="resume">
-    <h2>Résumé</h2>
-    <p><a class="btn primary" href="assets/resume.pdf" target="_blank" rel="noopener">Open résumé (PDF)</a></p>
-    <object data="assets/resume.pdf" type="application/pdf" class="pdf"><p class="pad">Your browser can’t show the PDF here. <a class="link" href="assets/resume.pdf">Open the résumé ↗</a></p></object>
+  <section class="wrap" id="media">
+    <h2>Media</h2>
+    <div id="videos" class="grid g2"></div>
+    <h3>Photos</h3>
+    <div id="photos" class="masonry"></div>
+    <button class="btn" id="morePhotos" type="button">Show all photos</button>
   </section>
 </main>
 
 <footer class="wrap foot">
   <div class="social" id="social2"></div>
-  <p>© <span id="year"></span> Sandeep Kodam</p>
+  <p>© <span id="year"></span> Sandeep Kodam · Last updated <span id="updated"></span></p>
 </footer>
 
 <dialog id="lightbox" aria-label="Photo viewer">
