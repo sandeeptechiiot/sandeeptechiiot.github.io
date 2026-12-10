@@ -31,7 +31,8 @@ fill("stats", S.highlights, (h) => `<div class="stat"><strong>${esc(h.big)}</str
 // experience
 const entry = (e) => `<article class="entry">${img(e.img, "logo")}<div>
   <h4>${esc(e.title)}</h4>${e.org ? `<p class="muted">${esc(e.org)}</p>` : ""}${e.desc ? `<p>${esc(e.desc)}</p>` : ""}
-  <p class="meta">${esc(e.date)}${e.place ? " · " + esc(e.place) : ""}</p>${ext(e.cert, "Certificate")}</div></article>`;
+  <p class="meta">${esc(e.date)}${e.place ? " · " + esc(e.place) : ""}</p>
+  ${e.points ? `<ul class="points">${e.points.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>` : ""}${ext(e.cert, e.certLabel || "Certificate")}</div></article>`;
 fill("work", S.work, entry);
 fill("education", S.education, entry);
 fill("internships", S.internships, entry);
@@ -43,9 +44,10 @@ fill("conferences", S.conferences, (c) => `<article class="card">${img(c.img, "c
   <h4>${esc(c.title)}</h4><p>${esc(c.desc)}</p>${ext(c.cert, "Certificate")}</div></article>`);
 
 // projects with filter tabs
-const CAT = { genai: "Gen AI & Agents", edge: "Edge AI", iot: "IoT & Networks" };
-fill("projectGrid", S.projects, (p) => `<article class="card" data-cat="${p.cat}">${img(p.img, "cover")}<div class="pad">
-  <span class="chip">${CAT[p.cat]}</span><h4>${esc(p.title)}</h4><p>${esc(p.desc)}</p>${ext(p.link, p.label || "Link")}</div></article>`);
+const CAT = { genai: "Gen AI & Agents", edge: "Edge AI & Robotics", iot: "IoT & Networks" };
+fill("projectGrid", S.projects, (p) => `<article class="card" data-cat="${p.cat}">${p.img ? img(p.img, "cover") : `<div class="cover blank ${p.cat}"><span>${esc(p.title)}</span></div>`}<div class="pad">
+  <span class="chip">${CAT[p.cat]}</span><h4>${esc(p.title)}</h4>${p.tags ? `<p class="meta">${esc(p.tags)}</p>` : ""}<p>${esc(p.desc)}</p>${ext(p.link, p.label || "Link")}</div></article>`);
+fill("skills", S.skills, (s) => `<div class="skill"><h4>${esc(s.group)}</h4><p>${s.items.split(",").map((i) => `<span class="tag">${esc(i.trim())}</span>`).join("")}</p></div>`);
 $("tabs").addEventListener("click", (ev) => {
   const b = ev.target.closest("button"); if (!b) return;
   $("tabs").querySelectorAll("button").forEach((x) => x.setAttribute("aria-selected", x === b));

@@ -78,6 +78,14 @@ main > section:not(.hero):not(.stats) { padding-top: 4.5rem; }
 .entry { display: grid; grid-template-columns: 56px 1fr; gap: 1rem; padding: 1rem; margin-bottom: .8rem; }
 .logo { width: 56px; height: 56px; object-fit: contain; background: #fff; border-radius: 10px; border: 1px solid var(--line); padding: 4px; }
 .entry p { font-size: .93rem; }
+.points { margin: .5rem 0 .3rem; padding-left: 1.1rem; font-size: .9rem; color: var(--muted); display: grid; gap: .35rem; }
+.cover.blank { display: grid; place-items: center; padding: 1.2rem; text-align: center; color: #fff; font: 700 1.05rem/1.3 "Space Grotesk", sans-serif;
+               background: linear-gradient(135deg, #1e3a8a, #2b59d9 55%, #06b6d4); }
+.cover.blank.genai { background: linear-gradient(135deg, #4c1d95, #7c3aed 55%, #db2777); }
+.cover.blank.iot { background: linear-gradient(135deg, #064e3b, #059669 55%, #84cc16); }
+.skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.1rem 1.2rem; }
+.skill h4 { margin-bottom: .7rem; }
+.tag { display: inline-block; font-size: .82rem; padding: .2rem .6rem; margin: 0 .35rem .4rem 0; border-radius: 99px; background: var(--accent-soft); color: var(--ink); }
 .tile { margin: 0; }
 .tile img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #fff; padding: 6px; }
 .tile figcaption { padding: .6rem .75rem .75rem; font-size: .82rem; color: var(--muted); }
